@@ -1,0 +1,23 @@
+version: "3.8"
+
+# Porneste doar serverul in container.
+#
+# Folosire:
+#   docker compose up --build
+#
+# Clientii se pornesc direct cu Python, cati vrei, fiecare intr-un terminal:
+#   python3 client.py 127.0.0.1 8765
+
+services:
+  server:
+    build: .
+    container_name: proiect_server
+    ports:
+      - "8765:8765"
+    networks:
+      - objnet
+    restart: unless-stopped
+
+networks:
+  objnet:
+    driver: bridge
